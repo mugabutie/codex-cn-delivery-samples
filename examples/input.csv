@@ -1,0 +1,4 @@
+record_id,updated_at,display_name,region,notes
+acct-002,2026-07-01T09:00:00Z, Beta , CN ,old row
+acct-001,2026-07-02T09:00:00Z,Alpha, US ,
+acct-002,2026-07-03T09:00:00Z,Beta Updated,CN,verified newer row

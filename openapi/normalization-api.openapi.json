@@ -1,0 +1,167 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Record Normalization API",
+    "version": "1.0.0",
+    "description": "Synthetic contract sample for a bounded CSV/JSON cleanup service."
+  },
+  "servers": [
+    {
+      "url": "https://api.example.invalid"
+    }
+  ],
+  "paths": {
+    "/v1/normalize": {
+      "post": {
+        "summary": "Normalize and deduplicate records",
+        "operationId": "normalizeRecords",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NormalizeRequest"
+              },
+              "example": {
+                "idField": "record_id",
+                "updatedField": "updated_at",
+                "records": [
+                  {
+                    "record_id": "acct-001",
+                    "updated_at": "2026-07-02T09:00:00Z",
+                    "display_name": " Alpha "
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Normalized records and an explicit transform summary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NormalizeResponse"
+                },
+                "example": {
+                  "records": [
+                    {
+                      "record_id": "acct-001",
+                      "updated_at": "2026-07-02T09:00:00Z",
+                      "display_name": "Alpha"
+                    }
+                  ],
+                  "inputCount": 1,
+                  "outputCount": 1,
+                  "duplicateCount": 0
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Input does not satisfy the declared record contract",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "missing_identifier",
+                    "message": "row 3: record_id is required"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "NormalizeRequest": {
+        "type": "object",
+        "required": [
+          "records"
+        ],
+        "properties": {
+          "idField": {
+            "type": "string",
+            "default": "record_id"
+          },
+          "updatedField": {
+            "type": "string",
+            "default": "updated_at"
+          },
+          "records": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "NormalizeResponse": {
+        "type": "object",
+        "required": [
+          "records",
+          "inputCount",
+          "outputCount",
+          "duplicateCount"
+        ],
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "inputCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "outputCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "duplicateCount": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
