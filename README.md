@@ -1,5 +1,7 @@
 # Codex CN Delivery Samples
 
+[![Verification](https://github.com/mugabutie/codex-cn-delivery-samples/actions/workflows/verify.yml/badge.svg)](https://github.com/mugabutie/codex-cn-delivery-samples/actions/workflows/verify.yml)
+
 Small, reviewable examples for buyers evaluating an AI delivery agent.
 
 These are synthetic demonstrations, not client work. They show the expected
